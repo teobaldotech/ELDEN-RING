@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Build Interativa de Mago - Elden Ring</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #00ffff;
+      text-align: center;
+    }
+    .section {
+      margin: 40px auto;
+      max-width: 900px;
+      padding: 20px;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #00ffff33;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #444;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #333;
+    }
+    td {
+      background-color: #2a2a2a;
+    }
+    ul, ol {
+      margin-top: 10px;
+    }
+    button {
+      background-color: #00ffff;
+      color: #121212;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #00cccc;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+  <script>
+    function toggleSection(id) {
+      const section = document.getElementById(id);
+      section.classList.toggle('hidden');
+    }
+  </script>
+</head>
+<body>
+
+  <h1>Build Interativa de Mago - Elden Ring</h1>
+
+  <div class="section">
+    <h2>📊 Atributos Recomendados</h2>
+    <button onclick="toggleSection('atributos')">Mostrar/Ocultar</button>
+    <div id="atributos" class="hidden">
+      <table>
+        <tr><th>Atributo</th><th>Função</th><th>Valor Sugerido</th></tr>
+        <tr><td>Inteligência</td><td>Dano mágico</td><td>60+</td></tr>
+        <tr><td>Mente</td><td>Mana (FP)</td><td>35–40</td></tr>
+        <tr><td>Vigor</td><td>Vida</td><td>25–30</td></tr>
+        <tr><td>Destreza</td><td>Velocidade de conjuração</td><td>10–15</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🔮 Melhores Feitiços</h2>
+    <button onclick="toggleSection('feitiços')">Mostrar/Ocultar</button>
+    <div id="feitiços" class="hidden">
+      <table>
+        <tr><th>Feitiço</th><th>Inteligência</th><th>Descrição</th></tr>
+        <tr><td>Cometa Azur</td><td>60</td><td>Raio mágico contínuo e devastador</td></tr>
+        <tr><td>Bólido Escuro</td><td>60</td><td>Explosão sombria de alto dano</td></tr>
+        <tr><td>Lâmina Lunar de Adula</td><td>23</td><td>Espada mágica com gelo</td></tr>
+        <tr><td>Estilingue de Rochas</td><td>18</td><td>Dano físico contra blindados</td></tr>
+        <tr><td>Calhau Pedrilhante</td><td>10</td><td>Feitiço básico e eficiente</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>💠 Talismãs Recomendados</h2>
+    <button onclick="toggleSection('talismas')">Mostrar/Ocultar</button>
+    <div id="talismas" class="hidden">
+      <table>
+        <tr><th>Talismã</th><th>Efeito</th></tr>
+        <tr><td>Talismã da Escola da Pedra</td><td>Aumenta dano de feitiços</td></tr>
+        <tr><td>Ícone de Radagon</td><td>Reduz tempo de conjuração</td></tr>
+        <tr><td>Medalhão Âmbar Cerúleo +2</td><td>Aumenta FP máximo</td></tr>
+        <tr><td>Favor da Árvore-Mãe</td><td>HP, stamina e carga</td></tr>
+        <tr><td>Lua de Nokstella</td><td>Mais magias equipáveis</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🧙‍♂️ Build Recomendada</h2>
+    <button onclick="toggleSection('build')">Mostrar/Ocultar</button>
+    <div id="build" class="hidden">
+      <ul>
+        <li><strong>Classe Inicial:</strong> Astrólogo</li>
+        <li><strong>Cajado:</strong> Cajado de Lusat</li>
+        <li><strong>Armadura:</strong> Conjunto de Raya Lucaria</li>
+        <li><strong>Talismãs:</strong> Ícone de Radagon, Escola da Pedra, Cerúleo +2, Lua de Nokstella</li>
+        <li><strong>Magias:</strong> Cometa Azur, Lâmina Lunar, Estilingue de Rochas, Orientação da Academia</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📍 Rota de Evolução</h2>
+    <button onclick="toggleSection('rota')">Mostrar/Ocultar</button>
+    <div id="rota" class="hidden">
+      <ol>
+        <li>Liurnia: Cajado básico e magias iniciais</li>
+        <li>Academia de Raya Lucaria: Talismãs e feitiços avançados</li>
+        <li>Seluvis: Magias exclusivas</li>
+        <li>Radahn: Acesso à Nokron</li>
+        <li>Monte Gelado: Cometa Azur</li>
+        <li>Farum Azula: Talismãs finais</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📌 Dicas Finais</h2>
+    <ul>
+      <li>Use invocações para distrair enquanto conjura</li>
+      <li>Buffe-se antes de magias pesadas</li>
+      <li>Priorize FP nos frascos</li>
+      <li>Evite combate direto — mantenha distância</li>
+    </ul>
+  </div>
+
+</body>
+</html>
