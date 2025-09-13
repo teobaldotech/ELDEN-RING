@@ -56,14 +56,44 @@
     button:hover {
       background-color: #00cccc;
     }
-    .hidden {
-      display: none;
+
+    .collapsible {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease-out;
+    }
+    .collapsible.open {
+      max-height: 1000px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      .section {
+        padding: 15px;
+        margin: 20px auto;
+      }
+      table, th, td {
+        font-size: 14px;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+      }
     }
   </style>
   <script>
     function toggleSection(id) {
       const section = document.getElementById(id);
-      section.classList.toggle('hidden');
+      section.classList.toggle('open');
+    }
+
+    function gerarBuild() {
+      const selecionadas = Array.from(document.querySelectorAll('#magiasForm input:checked'))
+        .map(el => el.value);
+      const preview = document.getElementById('preview');
+      preview.innerHTML = `<strong>Magias Selecionadas:</strong> ${selecionadas.join(', ') || 'Nenhuma'}`;
     }
   </script>
 </head>
@@ -74,7 +104,7 @@
   <div class="section">
     <h2>📊 Atributos Recomendados</h2>
     <button onclick="toggleSection('atributos')">Mostrar/Ocultar</button>
-    <div id="atributos" class="hidden">
+    <div id="atributos" class="collapsible">
       <table>
         <tr><th>Atributo</th><th>Função</th><th>Valor Sugerido</th></tr>
         <tr><td>Inteligência</td><td>Dano mágico</td><td>60+</td></tr>
@@ -88,7 +118,7 @@
   <div class="section">
     <h2>🔮 Melhores Feitiços</h2>
     <button onclick="toggleSection('feitiços')">Mostrar/Ocultar</button>
-    <div id="feitiços" class="hidden">
+    <div id="feitiços" class="collapsible">
       <table>
         <tr><th>Feitiço</th><th>Inteligência</th><th>Descrição</th></tr>
         <tr><td>Cometa Azur</td><td>60</td><td>Raio mágico contínuo e devastador</td></tr>
@@ -103,7 +133,7 @@
   <div class="section">
     <h2>💠 Talismãs Recomendados</h2>
     <button onclick="toggleSection('talismas')">Mostrar/Ocultar</button>
-    <div id="talismas" class="hidden">
+    <div id="talismas" class="collapsible">
       <table>
         <tr><th>Talismã</th><th>Efeito</th></tr>
         <tr><td>Talismã da Escola da Pedra</td><td>Aumenta dano de feitiços</td></tr>
@@ -118,7 +148,7 @@
   <div class="section">
     <h2>🧙‍♂️ Build Recomendada</h2>
     <button onclick="toggleSection('build')">Mostrar/Ocultar</button>
-    <div id="build" class="hidden">
+    <div id="build" class="collapsible">
       <ul>
         <li><strong>Classe Inicial:</strong> Astrólogo</li>
         <li><strong>Cajado:</strong> Cajado de Lusat</li>
@@ -132,7 +162,7 @@
   <div class="section">
     <h2>📍 Rota de Evolução</h2>
     <button onclick="toggleSection('rota')">Mostrar/Ocultar</button>
-    <div id="rota" class="hidden">
+    <div id="rota" class="collapsible">
       <ol>
         <li>Liurnia: Cajado básico e magias iniciais</li>
         <li>Academia de Raya Lucaria: Talismãs e feitiços avançados</li>
@@ -145,14 +175,20 @@
   </div>
 
   <div class="section">
+    <h2>🎯 Selecione suas Magias</h2>
+    <form id="magiasForm">
+      <label><input type="checkbox" value="Cometa Azur"> Cometa Azur</label><br>
+      <label><input type="checkbox" value="Lâmina Lunar"> Lâmina Lunar</label><br>
+      <label><input type="checkbox" value="Estilingue de Rochas"> Estilingue de Rochas</label><br>
+      <label><input type="checkbox" value="Calhau Pedrilhante"> Calhau Pedrilhante</label><br>
+      <button type="button" onclick="gerarBuild()">Gerar Build</button>
+    </form>
+    <div id="preview" style="margin-top:15px;"></div>
+  </div>
+
+  <div class="section">
     <h2>📌 Dicas Finais</h2>
     <ul>
       <li>Use invocações para distrair enquanto conjura</li>
       <li>Buffe-se antes de magias pesadas</li>
-      <li>Priorize FP nos frascos</li>
-      <li>Evite combate direto — mantenha distância</li>
-    </ul>
-  </div>
-
-</body>
-</html>
+      <li>Priorize FP
